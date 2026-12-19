@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Susmita</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffb6c1, #e6e6fa);
+    font-family: sans-serif;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .heart { font-size: 90px; animation: beat 1s infinite; }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+  #line {
+    font-size: 22px;
+    color: #8b0045;
+    min-height: 90px;
+    max-width: 90%;
+    margin: 20px 0;
+  }
+  button {
+    background: #ff69b4;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  #end {
+    font-size: 26px;
+    color: #c71585;
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <div class="heart">❤️</div>
+  <div id="line"></div>
+  <button id="next">Porer Line ❤️</button>
+  <div id="end">Susmita, tumi amar shob. ❤️</div>
+
+<script>
+  const lines = [
+    "Susmita, tumi ele amar jibone alo jole uthe.",
+    "Tomar hasi dekhle shob klanti bhule jai.",
+    "Susmita, ami chai protidin tomar pashe thakte.",
+    "Tumi amar shobcheye sundor shopno.",
+    "Jodi prithibi ekta golap hoy, Susmita, tumi sei golap.",
+    "Ami tomake bhalobashi, Susmita. Shobshomoy."
+  ];
+
+  let index = 0;
+  let charPos = 0;
+  let timer = null;
+
+  const el = document.getElementById('line');
+  const btn = document.getElementById('next');
+  const endEl = document.getElementById('end');
+
+  function typeLine() {
+    clearInterval(timer);
+    charPos = 0;
+    timer = setInterval(() => {
+      if (charPos <= lines[index].length) {
+        el.textContent = lines[index].substring(0, charPos);
+        charPos++;
+      } else {
+        clearInterval(timer);
+      }
+    }, 80);
+  }
+
+  btn.onclick = () => {
+    index++;
+    if (index < lines.length) {
+      typeLine();
+    } else {
+      el.style.display = 'none';
+      btn.style.display = 'none';
+      endEl.style.display = 'block';
+    }
+  };
+
+  typeLine();
+</script>
+</body>
+</html>
